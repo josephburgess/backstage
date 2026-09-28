@@ -12,6 +12,10 @@ terraform {
       source  = "wgebis/mailgun"
       version = "~> 0.10"
     }
+    github = {
+      source  = "integrations/github"
+      version = "~> 6.0"
+    }
   }
   backend "s3" {
     bucket       = "backstage-tfstate-746760141262"
@@ -35,5 +39,8 @@ provider "mailgun" {
   api_key = var.mailgun_api_key
 }
 
+provider "github" {
+  owner = "josephburgess"
+}
 
 data "aws_caller_identity" "current" {}
