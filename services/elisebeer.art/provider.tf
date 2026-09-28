@@ -8,6 +8,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    mailgun = {
+      source  = "wgebis/mailgun"
+      version = "~> 0.10"
+    }
   }
 }
 
@@ -18,6 +22,10 @@ provider "digitalocean" {
 provider "aws" {
   profile = var.aws_profile
   region  = "eu-west-2"
+}
+
+provider "mailgun" {
+  api_key = var.mailgun_api_key
 }
 
 data "aws_caller_identity" "current" {}

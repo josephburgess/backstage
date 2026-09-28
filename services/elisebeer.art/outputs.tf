@@ -26,3 +26,8 @@ output "app_secret_access_key" {
   value     = aws_iam_access_key.app.secret
   sensitive = true
 }
+
+output "mailgun_sending_key" {
+  value     = mailgun_api_key.app.secret
+  sensitive = true
+}

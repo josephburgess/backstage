@@ -21,11 +21,6 @@ data "aws_iam_policy_document" "app" {
     actions   = ["s3:PutObject"]
     resources = ["${aws_s3_bucket.backups.arn}/*"]
   }
-
-  statement {
-    actions   = ["ses:SendEmail", "ses:SendRawEmail"]
-    resources = ["arn:aws:ses:eu-west-2:${data.aws_caller_identity.current.account_id}:identity/*"]
-  }
 }
 
 resource "aws_iam_user_policy" "app" {

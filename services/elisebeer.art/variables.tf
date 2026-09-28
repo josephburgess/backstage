@@ -3,6 +3,11 @@ variable "do_token" {
   sensitive   = true
 }
 
+variable "mailgun_api_key" {
+  description = "Mailgun account API key"
+  sensitive   = true
+}
+
 variable "aws_profile" {
   description = "Local AWS CLI profile for the personal account"
   default     = "personal"
