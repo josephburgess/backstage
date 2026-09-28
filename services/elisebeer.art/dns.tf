@@ -45,6 +45,40 @@ resource "digitalocean_record" "mailgun_receiving" {
   ttl      = 3600
 }
 
+resource "digitalocean_record" "proton_verification" {
+  domain = digitalocean_domain.site.id
+  type   = "TXT"
+  name   = "@"
+  value  = "protonmail-verification=7cfd5ffd10567d1e08e59669345f24413f1e2094"
+  ttl    = 3600
+}
+
+resource "digitalocean_record" "proton_mx1" {
+  domain   = digitalocean_domain.site.id
+  type     = "MX"
+  name     = "@"
+  value    = "mail.protonmail.ch."
+  priority = 10
+  ttl      = 3600
+}
+
+resource "digitalocean_record" "proton_mx2" {
+  domain   = digitalocean_domain.site.id
+  type     = "MX"
+  name     = "@"
+  value    = "mailsec.protonmail.ch."
+  priority = 20
+  ttl      = 3600
+}
+
+resource "digitalocean_record" "proton_spf" {
+  domain = digitalocean_domain.site.id
+  type   = "TXT"
+  name   = "@"
+  value  = "v=spf1 include:_spf.protonmail.ch ~all"
+  ttl    = 3600
+}
+
 resource "digitalocean_record" "dmarc" {
   domain = digitalocean_domain.site.id
   type   = "TXT"
