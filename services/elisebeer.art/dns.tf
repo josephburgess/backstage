@@ -53,6 +53,15 @@ resource "digitalocean_record" "proton_verification" {
   ttl    = 3600
 }
 
+resource "digitalocean_record" "proton_dkim" {
+  for_each = toset(["protonmail", "protonmail2", "protonmail3"])
+  domain   = digitalocean_domain.site.id
+  type     = "CNAME"
+  name     = "${each.key}._domainkey"
+  value    = "${each.key}.domainkey.dtixgtkakfw6r7uppo2ef3hv732gno3y7i3qhodc2yxiyt3al3r3a.domains.proton.ch."
+  ttl      = 3600
+}
+
 resource "digitalocean_record" "proton_mx1" {
   domain   = digitalocean_domain.site.id
   type     = "MX"
