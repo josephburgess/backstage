@@ -13,6 +13,13 @@ terraform {
       version = "~> 0.10"
     }
   }
+  backend "s3" {
+    bucket       = "backstage-tfstate-746760141262"
+    key          = "elisebeer.art/terraform.tfstate"
+    region       = "eu-west-2"
+    profile      = "personal"
+    use_lockfile = true
+  }
 }
 
 provider "digitalocean" {
@@ -27,5 +34,6 @@ provider "aws" {
 provider "mailgun" {
   api_key = var.mailgun_api_key
 }
+
 
 data "aws_caller_identity" "current" {}
