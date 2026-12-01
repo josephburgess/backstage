@@ -4,12 +4,12 @@ resource "digitalocean_ssh_key" "breeze" {
 }
 
 resource "digitalocean_droplet" "breeze" {
-  image     = "ubuntu-22-04-x64"
-  name      = "breeze-app"
-  region    = "nyc1"
-  size      = "s-1vcpu-1gb"
-  ipv6      = true
-  ssh_keys  = [digitalocean_ssh_key.breeze.fingerprint]
+  image    = "ubuntu-22-04-x64"
+  name     = "breeze-app"
+  region   = "nyc1"
+  size     = "s-1vcpu-1gb"
+  ipv6     = true
+  ssh_keys = [digitalocean_ssh_key.breeze.fingerprint]
 
   # Copy scripts to the server
   provisioner "file" {
@@ -70,6 +70,17 @@ resource "digitalocean_droplet" "breeze" {
   }
 }
 
+# Sites run on the elisebeer.art droplet (gesso), behind its Caddy
+data "terraform_remote_state" "gesso" {
+  backend = "s3"
+  config = {
+    bucket  = "backstage-tfstate-746760141262"
+    key     = "elisebeer.art/terraform.tfstate"
+    region  = "eu-west-2"
+    profile = "personal"
+  }
+}
+
 resource "digitalocean_domain" "default" {
   name = "joeburgess.dev"
 }
@@ -83,7 +94,7 @@ resource "digitalocean_record" "breeze" {
   domain     = digitalocean_domain.default.name
   type       = "A"
   name       = "breeze"
-  value      = digitalocean_reserved_ip.breeze_ip.ip_address
+  value      = data.terraform_remote_state.gesso.outputs.ipv4
   ttl        = 3600
   depends_on = [digitalocean_domain.default, digitalocean_reserved_ip.breeze_ip]
 }
@@ -93,7 +104,7 @@ resource "digitalocean_record" "breeze_ipv6" {
   type       = "AAAA"
   name       = "breeze"
   ttl        = 3600
-  value      = digitalocean_droplet.breeze.ipv6_address
+  value      = data.terraform_remote_state.gesso.outputs.ipv6
   depends_on = [digitalocean_domain.default]
 }
 
@@ -101,7 +112,7 @@ resource "digitalocean_record" "root" {
   domain     = digitalocean_domain.default.name
   type       = "A"
   name       = "@"
-  value      = digitalocean_reserved_ip.breeze_ip.ip_address
+  value      = data.terraform_remote_state.gesso.outputs.ipv4
   ttl        = 3600
   depends_on = [digitalocean_domain.default, digitalocean_reserved_ip.breeze_ip]
 }
@@ -112,7 +123,7 @@ resource "digitalocean_record" "root_ipv6" {
   type       = "AAAA"
   name       = "@"
   ttl        = 3600
-  value      = digitalocean_droplet.breeze.ipv6_address
+  value      = data.terraform_remote_state.gesso.outputs.ipv6
   depends_on = [digitalocean_domain.default]
 }
 
@@ -120,7 +131,7 @@ resource "digitalocean_record" "www" {
   domain     = digitalocean_domain.default.name
   type       = "A"
   name       = "www"
-  value      = digitalocean_reserved_ip.breeze_ip.ip_address
+  value      = data.terraform_remote_state.gesso.outputs.ipv4
   ttl        = 3600
   depends_on = [digitalocean_domain.default, digitalocean_reserved_ip.breeze_ip]
 }
@@ -130,7 +141,7 @@ resource "digitalocean_record" "www_ipv6" {
   type       = "AAAA"
   name       = "www"
   ttl        = 3600
-  value      = digitalocean_droplet.breeze.ipv6_address
+  value      = data.terraform_remote_state.gesso.outputs.ipv6
   depends_on = [digitalocean_domain.default]
 }
 
