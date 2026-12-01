@@ -95,7 +95,7 @@ resource "digitalocean_record" "breeze" {
   type       = "A"
   name       = "breeze"
   value      = data.terraform_remote_state.gesso.outputs.ipv4
-  ttl        = 3600
+  ttl        = 60
   depends_on = [digitalocean_domain.default, digitalocean_reserved_ip.breeze_ip]
 }
 
@@ -103,7 +103,7 @@ resource "digitalocean_record" "breeze_ipv6" {
   domain     = digitalocean_domain.default.name
   type       = "AAAA"
   name       = "breeze"
-  ttl        = 3600
+  ttl        = 60
   value      = data.terraform_remote_state.gesso.outputs.ipv6
   depends_on = [digitalocean_domain.default]
 }
@@ -113,7 +113,7 @@ resource "digitalocean_record" "root" {
   type       = "A"
   name       = "@"
   value      = data.terraform_remote_state.gesso.outputs.ipv4
-  ttl        = 3600
+  ttl        = 60
   depends_on = [digitalocean_domain.default, digitalocean_reserved_ip.breeze_ip]
 }
 
@@ -122,7 +122,7 @@ resource "digitalocean_record" "root_ipv6" {
   domain     = digitalocean_domain.default.name
   type       = "AAAA"
   name       = "@"
-  ttl        = 3600
+  ttl        = 60
   value      = data.terraform_remote_state.gesso.outputs.ipv6
   depends_on = [digitalocean_domain.default]
 }
@@ -132,7 +132,7 @@ resource "digitalocean_record" "www" {
   type       = "A"
   name       = "www"
   value      = data.terraform_remote_state.gesso.outputs.ipv4
-  ttl        = 3600
+  ttl        = 60
   depends_on = [digitalocean_domain.default, digitalocean_reserved_ip.breeze_ip]
 }
 
@@ -140,7 +140,7 @@ resource "digitalocean_record" "www_ipv6" {
   domain     = digitalocean_domain.default.name
   type       = "AAAA"
   name       = "www"
-  ttl        = 3600
+  ttl        = 60
   value      = data.terraform_remote_state.gesso.outputs.ipv6
   depends_on = [digitalocean_domain.default]
 }
