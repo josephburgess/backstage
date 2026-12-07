@@ -2,7 +2,7 @@
 
 Terraform for my sites.
 
-- `services/joeburgess.dev`: droplet and DNS, with Proton Mail records
+- `services/joeburgess.dev`: DNS, with Proton Mail records. The sites run on the elisebeer.art droplet
 - `services/elisebeer.art`: droplet, DNS, S3 media and backups, Mailgun sending on `mail.elisebeer.art`, and Proton Mail on the root domain
 - `tfstate`: S3 bucket holding the state for both sites
 
